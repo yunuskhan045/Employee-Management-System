@@ -1,0 +1,91 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Overview of your workforce</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats().total }}</span>
+        <span class="stat-label">Total Employees</span>
+      </div>
+      <span class="stat-badge up">+2 this month</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats().active }}</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <span class="stat-badge up">{{ ((stats().active / stats().total) * 100).toFixed(0) }}% of total</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="stat-body">
+        <span class="stat-value">{{ stats().onLeave }}</span>
+        <span class="stat-label">On Leave</span>
+      </div>
+      <span class="stat-badge neutral">Currently away</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="stat-body">
+        <span class="stat-value">{{ formatSalary(stats().avgSalary) }}</span>
+        <span class="stat-label">Avg. Salary</span>
+      </div>
+      <span class="stat-badge up">Per year</span>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="card recent-employees">
+      <div class="card-header">
+        <h2>Recent Employees</h2>
+        <a routerLink="/employees" class="view-all">View all →</a>
+      </div>
+      <div class="emp-list">
+        @for (emp of employees(); track emp.id) {
+          <div class="emp-row">
+            <div class="emp-avatar" [style.background]="getAvatarColor(emp.department)">
+              {{ getInitials(emp.firstName, emp.lastName) }}
+            </div>
+            <div class="emp-info">
+              <span class="emp-name">{{ emp.firstName }} {{ emp.lastName }}</span>
+              <span class="emp-meta">{{ emp.role }} · {{ emp.department }}</span>
+            </div>
+            <span class="emp-status" [class]="emp.status">{{ emp.status }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card dept-overview">
+      <div class="card-header">
+        <h2>Departments</h2>
+        <a routerLink="/departments" class="view-all">Manage →</a>
+      </div>
+      <div class="dept-list">
+        @for (dept of departments(); track dept.id) {
+          <div class="dept-row">
+            <div class="dept-dot" [style.background]="dept.color"></div>
+            <span class="dept-name">{{ dept.name }}</span>
+            <div class="dept-bar-wrap">
+              <div class="dept-bar" [style.width.%]="(dept.headCount / 50) * 100" [style.background]="dept.color"></div>
+            </div>
+            <span class="dept-count">{{ dept.headCount }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

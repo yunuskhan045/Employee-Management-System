@@ -1,0 +1,74 @@
+<div class="employees-page">
+  <div class="page-header">
+    <div>
+      <h1>Employees</h1>
+      <p>{{ filteredEmployees().length }} employees found</p>
+    </div>
+    <a routerLink="/employees/add" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Employee
+    </a>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search by name or email..." [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" />
+    </div>
+    <select [ngModel]="selectedDept()" (ngModelChange)="selectedDept.set($event)">
+      @for (d of departments; track d) { <option>{{ d }}</option> }
+    </select>
+    <select [ngModel]="selectedStatus()" (ngModelChange)="selectedStatus.set($event)">
+      @for (s of statuses; track s) { <option>{{ s }}</option> }
+    </select>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Location</th>
+          <th>Salary</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of filteredEmployees(); track emp.id) {
+          <tr [routerLink]="['/employees', emp.id]" class="clickable">
+            <td>
+              <div class="emp-cell">
+                <div class="avatar" [style.background]="getAvatarColor(emp.department)">{{ getInitials(emp.firstName, emp.lastName) }}</div>
+                <div>
+                  <div class="emp-name">{{ emp.firstName }} {{ emp.lastName }}</div>
+                  <div class="emp-email">{{ emp.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="dept-tag" [style.background]="getAvatarColor(emp.department) + '18'" [style.color]="getAvatarColor(emp.department)">{{ emp.department }}</span></td>
+            <td class="text-muted">{{ emp.role }}</td>
+            <td class="text-muted">{{ emp.location }}</td>
+            <td class="font-mono">{{ formatSalary(emp.salary) }}</td>
+            <td><span class="status-badge" [class]="emp.status">{{ emp.status }}</span></td>
+            <td>
+              <div class="actions" (click)="$event.stopPropagation()">
+                <a [routerLink]="['/employees', emp.id]" class="icon-btn" title="View">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </a>
+                <button class="icon-btn danger" (click)="deleteEmployee(emp.id, $event)" title="Delete">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+        @empty {
+          <tr><td colspan="7" class="empty-row">No employees match your search.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

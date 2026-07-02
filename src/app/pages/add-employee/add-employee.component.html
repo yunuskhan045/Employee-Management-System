@@ -1,0 +1,82 @@
+<div class="add-page">
+  <div class="breadcrumb">
+    <a routerLink="/employees">← Employees</a>
+    <span>/</span>
+    <span>Add Employee</span>
+  </div>
+
+  <div class="form-card">
+    <h1>Add New Employee</h1>
+    <p class="subtitle">Fill in the details to add a new team member</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="section-title">Personal Information</div>
+      <div class="form-grid">
+        <div class="field" [class.error]="submitted && !form.firstName">
+          <label>First Name *</label>
+          <input [(ngModel)]="form.firstName" name="firstName" placeholder="e.g. Priya" />
+          @if (submitted && !form.firstName) { <span class="err-msg">Required</span> }
+        </div>
+        <div class="field" [class.error]="submitted && !form.lastName">
+          <label>Last Name *</label>
+          <input [(ngModel)]="form.lastName" name="lastName" placeholder="e.g. Sharma" />
+          @if (submitted && !form.lastName) { <span class="err-msg">Required</span> }
+        </div>
+        <div class="field" [class.error]="submitted && !form.email">
+          <label>Email *</label>
+          <input [(ngModel)]="form.email" name="email" type="email" placeholder="e.g. priya@company.com" />
+          @if (submitted && !form.email) { <span class="err-msg">Required</span> }
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input [(ngModel)]="form.phone" name="phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input [(ngModel)]="form.location" name="location" placeholder="e.g. Bangalore" />
+        </div>
+      </div>
+
+      <div class="section-title">Employment Details</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Department</label>
+          <select [(ngModel)]="form.department" name="department">
+            <option>Engineering</option><option>Design</option><option>HR</option>
+            <option>Finance</option><option>Marketing</option><option>Sales</option>
+          </select>
+        </div>
+        <div class="field" [class.error]="submitted && !form.role">
+          <label>Role *</label>
+          <input [(ngModel)]="form.role" name="role" placeholder="e.g. Senior Developer" />
+          @if (submitted && !form.role) { <span class="err-msg">Required</span> }
+        </div>
+        <div class="field">
+          <label>Manager</label>
+          <input [(ngModel)]="form.manager" name="manager" placeholder="e.g. Rohan Mehta" />
+        </div>
+        <div class="field">
+          <label>Join Date</label>
+          <input [(ngModel)]="form.joinDate" name="joinDate" type="date" />
+        </div>
+        <div class="field">
+          <label>Salary (₹ per year)</label>
+          <input [(ngModel)]="form.salary" name="salary" type="number" step="50000" />
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select [(ngModel)]="form.status" name="status">
+            <option value="active">Active</option>
+            <option value="on-leave">On Leave</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/employees" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary">Add Employee</button>
+      </div>
+    </form>
+  </div>
+</div>

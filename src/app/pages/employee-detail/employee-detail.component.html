@@ -1,0 +1,106 @@
+@if (employee()) {
+<div class="detail-page">
+  <div class="breadcrumb">
+    <a routerLink="/employees">← Employees</a>
+    <span>/</span>
+    <span>{{ employee()!.firstName }} {{ employee()!.lastName }}</span>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-hero" [style.background]="'linear-gradient(135deg, ' + getAvatarColor(employee()!.department) + '22, ' + getAvatarColor(employee()!.department) + '05)'">
+      <div class="profile-avatar" [style.background]="getAvatarColor(employee()!.department)">
+        {{ getInitials(employee()!.firstName, employee()!.lastName) }}
+      </div>
+      <div class="profile-info">
+        <h1>{{ employee()!.firstName }} {{ employee()!.lastName }}</h1>
+        <p class="profile-role">{{ employee()!.role }}</p>
+        <div class="profile-tags">
+          <span class="dept-tag" [style.background]="getAvatarColor(employee()!.department) + '20'" [style.color]="getAvatarColor(employee()!.department)">{{ employee()!.department }}</span>
+          <span class="status-badge" [class]="employee()!.status">{{ employee()!.status }}</span>
+        </div>
+      </div>
+      <div class="profile-actions">
+        @if (!editing()) {
+          <button class="btn-edit" (click)="editing.set(true)">Edit Profile</button>
+        } @else {
+          <button class="btn-save" (click)="saveChanges()">Save Changes</button>
+          <button class="btn-cancel" (click)="editing.set(false)">Cancel</button>
+        }
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-section">
+        <h3>Contact Information</h3>
+        <div class="detail-rows">
+          <div class="detail-row">
+            <span class="label">Email</span>
+            @if (editing()) { <input [(ngModel)]="editForm.email" /> }
+            @else { <span>{{ employee()!.email }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Phone</span>
+            @if (editing()) { <input [(ngModel)]="editForm.phone" /> }
+            @else { <span>{{ employee()!.phone }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Location</span>
+            @if (editing()) { <input [(ngModel)]="editForm.location" /> }
+            @else { <span>{{ employee()!.location }}</span> }
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Employment Details</h3>
+        <div class="detail-rows">
+          <div class="detail-row">
+            <span class="label">Department</span>
+            @if (editing()) {
+              <select [(ngModel)]="editForm.department">
+                <option>Engineering</option><option>Design</option><option>HR</option>
+                <option>Finance</option><option>Marketing</option><option>Sales</option>
+              </select>
+            } @else { <span>{{ employee()!.department }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Role</span>
+            @if (editing()) { <input [(ngModel)]="editForm.role" /> }
+            @else { <span>{{ employee()!.role }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Manager</span>
+            @if (editing()) { <input [(ngModel)]="editForm.manager" /> }
+            @else { <span>{{ employee()!.manager || 'N/A' }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Join Date</span>
+            <span>{{ formatDate(employee()!.joinDate) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Compensation & Status</h3>
+        <div class="detail-rows">
+          <div class="detail-row">
+            <span class="label">Salary</span>
+            @if (editing()) { <input type="number" [(ngModel)]="editForm.salary" /> }
+            @else { <span class="salary">{{ formatSalary(employee()!.salary) }}</span> }
+          </div>
+          <div class="detail-row">
+            <span class="label">Status</span>
+            @if (editing()) {
+              <select [(ngModel)]="editForm.status">
+                <option value="active">Active</option>
+                <option value="on-leave">On Leave</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            } @else { <span class="status-badge" [class]="employee()!.status">{{ employee()!.status }}</span> }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

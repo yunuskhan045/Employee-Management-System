@@ -1,0 +1,122 @@
+.detail-page { max-width: 900px; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #94a3b8;
+
+  a { color: #6366f1; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+.profile-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  h1 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+}
+
+.profile-role { font-size: 14px; color: #64748b; margin: 0 0 10px; }
+
+.profile-tags { display: flex; gap: 8px; }
+
+.dept-tag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  &.active { background: #f0fdf4; color: #16a34a; }
+  &.inactive { background: #fef2f2; color: #dc2626; }
+  &.on-leave { background: #fff7ed; color: #d97706; }
+}
+
+.profile-actions { display: flex; gap: 8px; }
+
+.btn-edit, .btn-save, .btn-cancel {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+
+.btn-edit { background: #6366f1; color: white; &:hover { background: #4f46e5; } }
+.btn-save { background: #10b981; color: white; &:hover { background: #059669; } }
+.btn-cancel { background: #f1f5f9; color: #64748b; &:hover { background: #e2e8f0; } }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.detail-section {
+  padding: 24px 28px;
+  border-right: 1px solid #f1f5f9;
+
+  &:last-child { border-right: none; }
+
+  h3 { font-size: 13px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 16px; }
+}
+
+.detail-rows { display: flex; flex-direction: column; gap: 14px; }
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  .label { font-size: 11px; color: #94a3b8; font-weight: 500; }
+  span { font-size: 14px; color: #0f172a; font-weight: 500; }
+  .salary { font-family: monospace; font-size: 16px; font-weight: 700; color: #6366f1; }
+
+  input, select {
+    padding: 7px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+
+    &:focus { border-color: #6366f1; }
+  }
+}

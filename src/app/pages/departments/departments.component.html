@@ -1,0 +1,58 @@
+<div class="departments-page">
+  <div class="page-header">
+    <h1>Departments</h1>
+    <p>{{ departments().length }} departments · {{ employees().length }} total employees</p>
+  </div>
+
+  <div class="dept-grid">
+    @for (dept of departments(); track dept.id) {
+      <div class="dept-card">
+        <div class="dept-header">
+          <div class="dept-icon" [style.background]="dept.color + '18'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" [attr.stroke]="dept.color" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <div>
+            <h2 [style.color]="dept.color">{{ dept.name }}</h2>
+            <p>Led by {{ dept.manager }}</p>
+          </div>
+        </div>
+
+        <div class="dept-stats">
+          <div class="dept-stat">
+            <span class="ds-value">{{ getDeptEmployees(dept.name).length }}</span>
+            <span class="ds-label">Employees</span>
+          </div>
+          <div class="dept-stat">
+            <span class="ds-value">{{ dept.headCount }}</span>
+            <span class="ds-label">Capacity</span>
+          </div>
+          <div class="dept-stat">
+            <span class="ds-value">{{ formatBudget(dept.budget) }}</span>
+            <span class="ds-label">Budget</span>
+          </div>
+        </div>
+
+        <div class="capacity-bar">
+          <div class="cap-label">
+            <span>Headcount</span>
+            <span>{{ getDeptEmployees(dept.name).length }}/{{ dept.headCount }}</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" [style.width.%]="(getDeptEmployees(dept.name).length / dept.headCount) * 100" [style.background]="dept.color"></div>
+          </div>
+        </div>
+
+        <div class="member-preview">
+          @for (emp of getDeptEmployees(dept.name).slice(0, 4); track emp.id) {
+            <div class="member-chip" [style.background]="dept.color + '20'" [style.color]="dept.color" [title]="emp.firstName + ' ' + emp.lastName">
+              {{ getInitials(emp.firstName, emp.lastName) }}
+            </div>
+          }
+          @if (getDeptEmployees(dept.name).length > 4) {
+            <div class="member-chip more">+{{ getDeptEmployees(dept.name).length - 4 }}</div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
